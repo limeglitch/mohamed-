@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>دعوة زفاف | محمد & عهد</title>
+  <!-- Google Fonts (Cairo + Amiri) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cairo', sans-serif;
+      background: #f5efe6; /* بيج ناعم */
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* خلفية متحركة مع parallax خفيف ولمعات */
+    .bg-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, #f9e5b7, #d4af37);
+      border-radius: 50%;
+      box-shadow: 0 0 20px #d4af37, 0 0 40px #f6e3b3;
+      opacity: 0.6;
+      animation: floatSparkle 8s infinite alternate ease-in-out;
+    }
+    @keyframes floatSparkle {
+      0% { transform: translate(0, 0) scale(0.8); opacity: 0.3; }
+      100% { transform: translate(40px, -60px) scale(1.6); opacity: 0.9; }
+    }
+    /* بتلات الورد المتساقطة */
+    .petal {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle at 30% 30%, #fce1d4, #f7c5b0);
+      border-radius: 50% 0 50% 50%;
+      opacity: 0.6;
+      transform: rotate(45deg);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg) scale(0.6); opacity: 0.7; }
+      100% { transform: translateY(110vh) rotate(720deg) scale(1.2); opacity: 0.1; }
+    }
+
+    /* ----- بطاقة glassmorphism مع إطار ذهبي ----- */
+    .invitation-card {
+      position: relative;
+      z-index: 10;
+      max-width: 780px;
+      width: 100%;
+      background: rgba(255, 248, 240, 0.25);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border-radius: 56px 56px 56px 56px;
+      padding: 2.5rem 2rem 2rem;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.15), 0 0 0 2px rgba(212, 175, 55, 0.5), 0 0 0 6px rgba(255, 215, 100, 0.2);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      transition: transform 0.3s ease;
+      animation: fadeZoom 1.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+      transform: scale(0.96);
+      opacity: 0;
+    }
+    @keyframes fadeZoom {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* زخارف ذهبية وورود (أعلى وأسفل) */
+    .decoration-top, .decoration-bottom {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 6px 0 12px;
+    }
+    .decoration-top span, .decoration-bottom span {
+      font-size: 2.2rem;
+      line-height: 1;
+      color: #d4af37;
+      filter: drop-shadow(0 0 6px #f9e5b7);
+    }
+
+    /* الآية الكريمة */
+    .quran-verse {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #3d2e1b;
+      text-align: center;
+      line-height: 2.2rem;
+      background: rgba(255, 245, 225, 0.3);
+      padding: 12px 10px;
+      border-radius: 60px;
+      margin: 8px 0 10px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.1);
+    }
+    .quran-verse small {
+      display: block;
+      font-size: 1rem;
+      font-weight: 400;
+      color: #7a623b;
+      margin-top: 4px;
+    }
+
+    /* عنوان دعوة زفاف */
+    .invitation-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      text-align: center;
+      color: #3d2e1b;
+      letter-spacing: 4px;
+      text-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+      margin: 0 0 12px;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* الأسماء مع توهج ذهبي */
+    .couple-names {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #2b1f0e;
+      margin: 16px 0 20px;
+      flex-wrap: wrap;
+      font-family: 'Amiri', serif;
+      text-shadow: 0 0 20px #f9e5b7, 0 0 40px #d4af3760;
+    }
+    .couple-names .heart {
+      color: #d4af37;
+      font-size: 2.2rem;
+      animation: pulseGlow 2s infinite;
+    }
+    @keyframes pulseGlow {
+      0% { filter: drop-shadow(0 0 8px #d4af37); }
+      50% { filter: drop-shadow(0 0 25px #f9e5b7); }
+      100% { filter: drop-shadow(0 0 8px #d4af37); }
+    }
+
+    /* النص الترحيبي */
+    .welcome-text {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #3d2e1b;
+      background: rgba(255, 245, 230, 0.25);
+      padding: 16px 12px;
+      border-radius: 40px;
+      margin: 6px 0 20px;
+      font-weight: 400;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      line-height: 1.9;
+    }
+
+    /* بطاقات المعلومات */
+    .info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 20px 0 20px;
+    }
+    .info-item {
+      background: rgba(255, 245, 235, 0.3);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 10px 20px;
+      border-radius: 60px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #2f2413;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      flex: 1 0 auto;
+      justify-content: center;
+    }
+    .info-item .icon {
+      font-size: 1.8rem;
+      filter: drop-shadow(0 0 6px #d4af37);
+    }
+
+    /* عداد تنازلي */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px 18px;
+      flex-wrap: wrap;
+      background: rgba(255, 245, 230, 0.2);
+      padding: 12px 12px;
+      border-radius: 60px;
+      margin: 12px 0 18px;
+      border: 1px solid #d4af3750;
+    }
+    .countdown-item {
+      text-align: center;
+      background: rgba(255, 248, 240, 0.25);
+      padding: 4px 12px;
+      border-radius: 40px;
+      min-width: 60px;
+    }
+    .countdown-item span {
+      display: block;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #2b1f0e;
+      line-height: 1.2;
+    }
+    .countdown-item small {
+      font-size: 0.8rem;
+      color: #7a623b;
+      font-weight: 400;
+    }
+
+    /* أزرار */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin: 24px 0 10px;
+    }
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      background: rgba(255, 248, 240, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #d4af37;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2f2413;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: #d4af37;
+      transform: scale(1.02);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
+    }
+    .btn-gold {
+      background: linear-gradient(145deg, #f9e5b7, #d4af37);
+      border-color: #b8942b;
+      color: #1f1608;
+      font-weight: 700;
+    }
+    .btn-gold:hover {
+      background: linear-gradient(145deg, #fceec9, #dbb03e);
+      transform: scale(1.03);
+    }
+    /* Ripple effect */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 215, 100, 0.5);
+      transform: scale(0);
+      animation: rippleAnim 0.8s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(4.5); opacity: 0; }
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #b8a48b;
+      letter-spacing: 1px;
+      font-weight: 300;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      padding-top: 16px;
+    }
+
+    /* موسيقى  */
+    .music-toggle {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 999;
+      background: rgba(255, 245, 235, 0.5);
+      backdrop-filter: blur(8px);
+      border: 1px solid #d4af37;
+      border-radius: 60px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      color: #3d2e1b;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    .music-toggle span {
+      font-size: 1.6rem;
+    }
+
+    @media (max-width: 550px) {
+      .invitation-card { padding: 1.8rem 1rem; }
+      .couple-names { font-size: 2rem; gap: 10px; }
+      .invitation-title { font-size: 2rem; }
+      .quran-verse { font-size: 1.2rem; }
+      .info-item { font-size: 0.9rem; padding: 6px 14px; }
+      .btn { padding: 10px 18px; font-size: 1rem; }
+      .countdown-item span { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- خلفية بتلات و لمعات -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- زر تشغيل/إيقاف موسيقى (بدون تشغيل تلقائي) -->
+  <div class="music-toggle" id="musicToggle">
+    <span id="musicIcon">🔇</span>
+    <span id="musicLabel">تشغيل الموسيقى</span>
+  </div>
+  <audio id="bgMusic" loop preload="none">
+    <source src="data:audio/wav;base64,U3R1ZmZUdXJy" type="audio/wav">
+    <!-- موسيقى هادئة (حقيقي سيتم تفعيله عبر الرابط لكن نترك placeholder) -->
+  </audio>
+
+  <!-- البطاقة الرئيسية -->
+  <div class="invitation-card" id="inviteCard">
+    <!-- زخرفة أعلى -->
+    <div class="decoration-top">
+      <span>✦</span><span>❋</span><span>✿</span><span>❀</span><span>✦</span>
+    </div>
+
+    <!-- الآية الكريمة -->
+    <div class="quran-verse">
+      ﴿ وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+      <small>سورة الروم - الآية 21</small>
+    </div>
+
+    <div class="invitation-title">دعوة زفاف</div>
+
+    <!-- الأسماء -->
+    <div class="couple-names">
+      <span>محمد</span>
+      <span class="heart">♥</span>
+      <span>عهد</span>
+    </div>
+
+    <!-- نص ترحيبي -->
+    <div class="welcome-text">
+      يسرنا دعوتكم لمشاركتنا فرحة الزفاف، نتشرف بحضوركم معنا في أمسية مليئة بالمحبة والبهجة.
+    </div>
+
+    <!-- معلومات التاريخ و الوقت و المكان -->
+    <div class="info-grid">
+      <div class="info-item"><span class="icon">📅</span> الجمعة 10 يوليو 2026</div>
+      <div class="info-item"><span class="icon">🕗</span> 8:00 مساءً</div>
+      <div class="info-item"><span class="icon">📍</span> قاعة فيلا روز - دار الدفاع الجوي - مدينة نصر</div>
+    </div>
+
+    <!-- عداد تنازلي -->
+    <div class="countdown" id="countdownContainer">
+      <div class="countdown-item"><span id="days">00</span><small>يوم</small></div>
+      <div class="countdown-item"><span id="hours">00</span><small>ساعة</small></div>
+      <div class="countdown-item"><span id="minutes">00</span><small>دقيقة</small></div>
+      <div class="countdown-item"><span id="seconds">00</span><small>ثانية</small></div>
+    </div>
+
+    <!-- أزرار -->
+    <div class="actions">
+      <button class="btn btn-gold" id="confirmBtn">✔️ تأكيد الحضور</button>
+      <button class="btn" id="mapBtn">🗺️ فتح موقع القاعة</button>
+    </div>
+
+    <!-- زخرفة سفلية -->
+    <div class="decoration-bottom">
+      <span>❀</span><span>✿</span><span>❋</span><span>✦</span><span>❀</span>
+    </div>
+
+    <div class="footer">Design by Lime Glitch Marketing</div>
+  </div>
+
+  <script>
+    (function(){
+      "use strict";
+
+      // ----- 1. بتلات و لمعات عشوائية -----
+      const bg = document.getElementById('bgParticles');
+      // لمعات
+      for (let i=0; i<18; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.style.left = Math.random() * 100 + '%';
+        sp.style.top = Math.random() * 100 + '%';
+        sp.style.animationDelay = (Math.random() * 8) + 's';
+        sp.style.animationDuration = (6 + Math.random() * 6) + 's';
+        sp.style.width = sp.style.height = (4 + Math.random() * 8) + 'px';
+        bg.appendChild(sp);
+      }
+      // بتلات
+      for (let i=0; i<22; i++) {
+        const pt = document.createElement('div');
+        pt.className = 'petal';
+        pt.style.left = Math.random() * 100 + '%';
+        pt.style.top = '-5%';
+        pt.style.animationDuration = (12 + Math.random() * 18) + 's';
+        pt.style.animationDelay = (Math.random() * 18) + 's';
+        pt.style.width = (14 + Math.random() * 20) + 'px';
+        pt.style.height = (14 + Math.random() * 20) + 'px';
+        pt.style.opacity = 0.3 + Math.random() * 0.4;
+        bg.appendChild(pt);
+      }
+
+      // ----- 2. عداد تنازلي -----
+      const targetDate = new Date('2026-07-10T20:00:00+02:00').getTime();
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+
+      function updateCountdown() {
+        const now = Date.now();
+        let diff = targetDate - now;
+        if (diff < 0) diff = 0;
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+        const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+        const seconds = Math.floor((diff % (1000*60)) / 1000);
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // ----- 3. Ripple effect + Confetti و نارية (تأكيد الحضور) -----
+      const confirmBtn = document.getElementById('confirmBtn');
+      const mapBtn = document.getElementById('mapBtn');
+
+      function createRipple(e, btn) {
+        const rect = btn.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        const x = (e.clientX || e.touches?.[0]?.clientX || rect.left + rect.width/2) - rect.left - size/2;
+        const y = (e.clientY || e.touches?.[0]?.clientY || rect.top + rect.height/2) - rect.top - size/2;
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 800);
+      }
+
+      confirmBtn.addEventListener('click', function(e) {
+        createRipple(e, this);
+        // رسالة تهنئة + Confetti و نارية (مؤقتة)
+        showCelebration();
+      });
+
+      function showCelebration() {
+        // رسالة منبثقة أنيقة (بديل alert)
+        const overlay = document.createElement('div');
+        overlay.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.2); backdrop-filter:blur(4px); z-index:9999; display:flex; align-items:center; justify-content:center;';
+        const box = document.createElement('div');
+        box.style.cssText = 'background: rgba(255,248,240,0.8); backdrop-filter:blur(16px); padding: 2rem 2.5rem; border-radius: 60px; border: 2px solid #d4af37; max-width:400px; text-align:center; font-family:Cairo; color:#2b1f0e; box-shadow: 0 30px 60px rgba(0,0,0,0.2);';
+        box.innerHTML = `<div style="font-size:2.8rem; margin-bottom:8px;">🎉❤️</div><h2 style="font-size:2rem; font-weight:700;">شكراً لتأكيدكم!</h2><p style="font-size:1.2rem; margin-top:10px;">نتشرف بحضوركم في يوم العرس</p><button id="closeCeleb" style="margin-top:20px; background:#d4af37; border:none; padding:10px 28px; border-radius:40px; font-size:1.2rem; color:#1f1608; font-weight:bold; cursor:pointer;">💐 غلق</button>`;
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+        document.getElementById('closeCeleb').addEventListener('click', function() {
+          overlay.remove();
+        });
+        // confetti و نارية سريعة (مؤثرات بسيطة)
+        launchConfetti();
+      }
+
+      function launchConfetti() {
+        const colors = ['#d4af37', '#f9e5b7', '#ffd966', '#ffb347', '#ff6b6b', '#f7c5b0'];
+        for (let i=0; i<55; i++) {
+          const el = document.createElement('div');
+          el.style.cssText = 'position:fixed; width:10px; height:10px; border-radius:2px; z-index:10000; pointer-events:none;';
+          el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          el.style.left = (Math.random() * 100) + 'vw';
+          el.style.top = '-10px';
+          el.style.transform = `rotate(${Math.random()*360}deg)`;
+          const dur = 1.6 + Math.random() * 2.4;
+          el.style.transition = `transform ${dur}s cubic-bezier(0.2,0.8,0.3,1), top ${dur}s linear, opacity 1s`;
+          document.body.appendChild(el);
+          requestAnimationFrame(() => {
+            el.style.top = (100 + Math.random() * 20) + 'vh';
+            el.style.transform = `rotate(${Math.random()*720}deg) translateX(${(Math.random()-0.5)*120}px)`;
+            el.style.opacity = '0';
+          });
+          setTimeout(() => el.remove(), dur * 1100);
+        }
+        // بعض "الألعاب النارية" sparks
+        for (let i=0; i<25; i++) {
+          const spark = document.createElement('div');
+          spark.style.cssText = 'position:fixed; width:6px; height:6px; background:radial-gradient(#fff4c2, #d4af37); border-radius:50%; z-index:10001; pointer-events:none; box-shadow: 0 0 20px #f9e5b7;';
+          spark.style.left = (20 + Math.random()*60) + 'vw';
+          spark.style.top = (20 + Math.random()*50) + 'vh';
+          spark.style.transition = `all ${1+Math.random()*1.5}s ease-out`;
+          document.body.appendChild(spark);
+          requestAnimationFrame(() => {
+            spark.style.transform = `translate(${(Math.random()-0.5)*400}px, ${(Math.random()-0.5)*400}px) scale(0)`;
+            spark.style.opacity = '0';
+          });
+          setTimeout(() => spark.remove(), 2000);
+        }
+      }
+
+      // ----- 4. زر فتح خرائط جوجل (مكان القاعة) -----
+      mapBtn.addEventListener('click', function(e) {
+        createRipple(e, this);
+        // رابط تقريبي لـ "فيلا روز - دار الدفاع الجوي - مدينة نصر"
+        const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=فيلا+روز+دار+الدفاع+الجوي+مدينة+نصر';
+        window.open(mapsUrl, '_blank');
+      });
+
+      // ----- 5. تشغيل/إيقاف موسيقى (بدون تشغيل تلقائي) -----
+      const musicToggle = document.getElementById('musicToggle');
+      const musicIcon = document.getElementById('musicIcon');
+      const musicLabel = document.getElementById('musicLabel');
+      const audio = document.getElementById('bgMusic');
+      let isPlaying = false;
+
+      // استخدام ملف موسيقى هادئ (من رابط عام) – للتجربة نضع ملف قصير
+      audio.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+      audio.loop = true;
+      audio.volume = 0.4;
+
+      musicToggle.addEventListener('click', function() {
+        if (isPlaying) {
+          audio.pause();
+          musicIcon.textContent = '🔇';
+          musicLabel.textContent = 'تشغيل الموسيقى';
+        } else {
+          audio.play().catch(() => {});
+          musicIcon.textContent = '🔊';
+          musicLabel.textContent = 'إيقاف الموسيقى';
+        }
+        isPlaying = !isPlaying;
+      });
+
+      // ----- 6. Parallax خفيف (تحريك البطاقة مع الماوس) -----
+      const card = document.getElementById('inviteCard');
+      document.addEventListener('mousemove', function(e) {
+        const x = (e.clientX / window.innerWidth - 0.5) * 4;
+        const y = (e.clientY / window.innerHeight - 0.5) * 4;
+        card.style.transform = `perspective(800px) rotateY(${x*0.4}deg) rotateX(${-y*0.4}deg) scale(1)`;
+      });
+      // إعادة ضبط عند اللمس
+      document.addEventListener('touchmove', function() {
+        // نتركها ثابتة على الهواتف
+      }, { passive: true });
+
+    })();
+  </script>
+</body>
+  </html>
